@@ -5,6 +5,7 @@ from flask_cors import CORS
 from config import Config, DevelopmentConfig, TestingConfig, ProductionConfig
 import os
 
+# Create single db instance
 db = SQLAlchemy()
 login_manager = LoginManager()
 
@@ -23,7 +24,7 @@ def create_app(config_class=None):
     
     app.config.from_object(config_class)
     
-    # Initialize extensions
+    # Initialize extensions with app
     db.init_app(app)
     login_manager.init_app(app)
     CORS(app)
@@ -34,8 +35,12 @@ def create_app(config_class=None):
     
     @login_manager.user_loader
     def load_user(user_id):
+        # Import here to avoid circular imports
         from app.models.user import User
         return User.query.get(int(user_id))
+    
+    # Import models here to register them with SQLAlchemy
+    from app.models import user, consultation, test_costs
     
     # Register blueprints
     from app.routes.auth import auth_bp
@@ -44,11 +49,20 @@ def create_app(config_class=None):
     app.register_blueprint(auth_bp)
     app.register_blueprint(consultation_bp)
     
-    # Create database tables
+    # Create database tables within app context
     with app.app_context():
-        db.create_all()
-        # Initialize test costs if needed
-        from app.services.cost_estimation import CostEstimationService
-        cost_service = CostEstimationService()
+        try:
+            db.create_all()
+            print("Database tables created successfully")
+            
+            # Initialize test costs AFTER tables are created
+            from app.services.cost_estimation import CostEstimationService
+            try:
+                cost_service = CostEstimationService()
+                print("Cost estimation service initialized")
+            except Exception as e:
+                print(f"Warning: Could not initialize cost service: {e}")
+        except Exception as e:
+            print(f"Database initialization error: {e}")
     
     return app

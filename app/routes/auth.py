@@ -1,6 +1,5 @@
 from flask import Blueprint, request, jsonify
 from flask_login import login_user, logout_user, login_required, current_user
-from app.models.user import User
 from app import db
 import re
 
@@ -66,6 +65,7 @@ def register():
 @auth_bp.route('/login', methods=['POST'])
 def login():
     try:
+        from app.models.user import User
         data = request.get_json()
         if not data:
             return jsonify({'error': 'No data provided'}), 400

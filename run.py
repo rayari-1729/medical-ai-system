@@ -10,5 +10,11 @@ if __name__ == '__main__':
     
     print(f"Starting Medical AI System on {host}:{port}")
     print(f"Debug mode: {debug}")
+    print("Available endpoints:")
+    print("- GET  /api/auth/health")
+    print("- POST /api/auth/register")
+    print("- POST /api/auth/login")
+    print("- POST /api/consultation/start")
+    print("- GET  /api/consultation/history")
     
     app.run(debug=debug, host=host, port=port)

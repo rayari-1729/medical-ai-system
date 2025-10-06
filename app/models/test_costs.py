@@ -1,5 +1,9 @@
-from app.models.user import db
+# from app.models.user import db
 from datetime import datetime
+
+from flask_sqlalchemy import SQLAlchemy
+# Use the same db instance
+db = SQLAlchemy()
 
 class MedicalTest(db.Model):
     __tablename__ = 'medical_tests'

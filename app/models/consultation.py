@@ -1,5 +1,8 @@
 from datetime import datetime
 from app.models.user import db
+from flask_sqlalchemy import SQLAlchemy
+# Use the same db instance
+db = SQLAlchemy()
 
 class Consultation(db.Model):
     __tablename__ = 'consultations'

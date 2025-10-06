@@ -15,8 +15,8 @@ class User(UserMixin, db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     is_active = db.Column(db.Boolean, default=True)
     
-    # Relationships
-    consultations = db.relationship('Consultation', backref='user', lazy='dynamic')
+    #  # Relationships (will be added after fixing imports)
+    # consultations = db.relationship('Consultation', backref='user', lazy='dynamic')
     
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
